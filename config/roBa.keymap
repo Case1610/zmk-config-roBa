@@ -85,11 +85,11 @@
         SYM {
             display-name = "Mark";
             bindings = <
-            &kp LS(N1) &kp LS(N2) &kp LS(N3) &kp LS(N4) &kp LS(N5) &kp LS(N6) &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp LS(MINUS)
+            &kp LS(N1) &kp LS(N2) &kp LS(N3) &kp LS(N4) &kp LS(N5) &kp LS(N6) &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp BSPC
             &kp RBKT &kp LS(RBKT) &kp NUHS &kp LS(INT_YEN) &kp LBKT &trans &trans &kp LS(LBKT) &kp SQT &kp LS(SQT)
-            &kp LS(INT_YEN) &kp INT_YEN &kp EQUAL &kp LS(EQUAL) &kp MINUS &kp LS(SEMI) &kp LS(SLASH) &trans &trans &kp LS(COMMA)
+            &kp LS(INT_YEN) &kp ENTER &kp EQUAL &kp LS(EQUAL) &kp MINUS &kp LS(SEMI) &kp LS(SLASH) &trans &trans &kp LS(COMMA)
             &kp LS(DOT) &kp LS(INT_RO) &kp INT_RO &kp SLASH &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans
+            &kp LS(MINUS) &trans &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
