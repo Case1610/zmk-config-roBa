@@ -1,5 +1,7 @@
 #include "roBa.dtsi"
 #include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 &default_transform {
     col-offset = <6>;
@@ -20,8 +22,17 @@
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        // Auto mouse layer (layer 4), off 400ms after the ball stops
-        input-processors = <&zip_temp_layer 4 400>;
+        // Auto mouse layer (Mouse = layer 1, same number as LisM), off 800ms after the ball stops
+        input-processors = <&zip_temp_layer 1 800>;
+
+        // Scroll layer (layer 5): while active, the ball scrolls instead of moving.
+        // Old driver: SCROLL_TICK=128, INVERT_SCROLL_X=y (inferred; tune on device).
+        scroller {
+            layers = <5>;
+            input-processors = <&zip_xy_to_scroll_mapper
+                                &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
+                                &zip_scroll_scaler 1 128>;
+        };
     };
 };
 
@@ -29,9 +40,9 @@
     // Don't enter the mouse layer within 500ms of a key press (typing jiggle)
     require-prior-idle-ms = <500>;
     // Keys that keep the mouse layer on; any other key turns it off at once.
-    // 7: scroll (mo 5), 17-20 / 29: mouse buttons,
-    // 22 / 33: shift (mt), 34-36: Ctrl / Win / Alt
-    excluded-positions = <7 17 18 19 20 22 29 33 34 35 36>;
+    // 7: scroll (mo 5), 18-20: left/middle/right click (J/K/L),
+    // 22 / 33: shift (mt), 34-36 / 42: Ctrl / Win / Alt / right Ctrl
+    excluded-positions = <7 18 19 20 22 33 34 35 36 42>;
 };
 
 &pinctrl {
@@ -65,9 +76,16 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "pixart,pmw3610-alt";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        // Old: CPI=700 (sensor steps of 200 -> effectively 600), ORIENTATION_180, INVERT_X=n
+        // => x = raw_x, y = -raw_y  =>  invert-y only
+        cpi = <600>;
+        invert-y;
+        evt-type = <INPUT_EV_REL>;
+        x-input-code = <INPUT_REL_X>;
+        y-input-code = <INPUT_REL_Y>;
     };
 };
