@@ -23,3 +23,17 @@ jobs:
   build:
     # main branch @ 2026-08-06 (matches config/west.yml zmk revision)
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@268b1b1e82150460f00fd701bcd08583d5c75d29
+
+  rename-artifact:
+    # the reusable workflow names its merged artifact just "firmware"; re-publish it under a name that tells the boards apart
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roBa-firmware
+          path: out
