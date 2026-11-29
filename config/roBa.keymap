@@ -6,36 +6,15 @@
 #include <behaviors/runtime_macro.dtsi>
 
 &mt {
+    tapping-term-ms = <300>;
     flavor = "balanced";
-    quick-tap-ms = <0>;
+};
+
+&lt {
+    quick-tap-ms = <300>;
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
-
-        tab {
-            bindings = <&kp TAB>;
-            key-positions = <11 12>;
-        };
-
-        shift_tab {
-            bindings = <&kp LS(TAB)>;
-            key-positions = <12 13>;
-        };
-
-        muhennkann {
-            bindings = <&to_layer_0 INT_MUHENKAN>;
-            key-positions = <11 10>;
-        };
-
-        eq {
-            bindings = <&kp EQUAL>;
-            key-positions = <24 25>;
-        };
-
-    };
-
     macros {
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
@@ -63,46 +42,9 @@
             display-name = "Default";
             bindings = <
             &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P
-            &kp A &kp S &kp D &kp F &kp G &kp LS(LG(S)) &kp MINUS &kp H &kp J &kp K
-            &kp L &kp SEMI &mt LEFT_SHIFT Z &kp X &kp C &kp V &kp B &kp QMARK &kp LS(LBKT) &kp N
-            &kp M &kp COMMA &kp DOT &mt RIGHT_SHIFT SLASH &kp LCTRL &kp LEFT_WIN &kp LEFT_ALT &lt 3 CLCK &lt 2 INT_MUHENKAN &lt 1 SPACE
-            &lt 1 SPACE &lt 2 INT_HENKAN &lt 6 INT_KANA
-            >;
-            sensor-bindings = <&inc_dec_kp DOWN UP>;
-        };
-
-        NUM {
-            display-name = "Number";
-            bindings = <
-            &kp ESC &kp F10 &kp F11 &kp F12 &kp HOME &kp DEL &kp N7 &kp N8 &kp N9 &kp BSPC
-            &kp TAB &kp F6 &kp F7 &kp F8 &kp F9 &trans &kp LS(MINUS) &kp INT_YEN &kp N4 &kp N5
-            &kp N6 &kp ENTER &kp LSHFT &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp COMMA &kp N0
-            &kp N1 &kp N2 &kp N3 &mt LEFT_SHIFT N0 &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans
-            >;
-            sensor-bindings = <&inc_dec_kp LC(LEFT) LC(RIGHT)>;
-        };
-
-        SYM {
-            display-name = "Mark";
-            bindings = <
-            &kp LS(N1) &kp LS(N2) &kp LS(N3) &kp LS(N4) &kp LS(N5) &kp LS(N6) &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp BSPC
-            &kp RBKT &kp LS(RBKT) &kp NUHS &kp LS(INT_YEN) &kp LBKT &trans &trans &kp LS(LBKT) &kp SQT &kp LS(SQT)
-            &kp LS(INT_YEN) &kp ENTER &kp EQUAL &kp LS(EQUAL) &kp MINUS &kp LS(SEMI) &kp LS(SLASH) &trans &trans &kp LS(COMMA)
-            &kp LS(DOT) &kp LS(INT_RO) &kp INT_RO &kp SLASH &trans &trans &trans &trans &trans &trans
-            &kp LS(MINUS) &trans &trans
-            >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
-        };
-
-        ARROW {
-            display-name = "Arrow";
-            bindings = <
-            &kp ESCAPE &kp LC(LS(TAB)) &kp UP_ARROW &kp LC(TAB) &kp LG(D) &kp LG(TAB) &kp LC(LG(LEFT)) &kp MB3 &kp LG(UP) &kp LG(DOWN)
-            &kp TAB &kp LEFT &kp LG(TAB) &kp RIGHT &kp LG(V) &trans &kp PAGE_UP &kp LA(F4) &kp MB1 &kp UP_ARROW
-            &kp MB2 &kp LC(Y) &kp LEFT_SHIFT &kp LG(LS(LEFT_ARROW)) &kp DOWN &kp LG(LS(RIGHT_ARROW)) &kp END &kp HOME &kp PAGE_DOWN &kp LC(A)
-            &kp LEFT_ARROW &kp DOWN_ARROW &kp RIGHT_ARROW &kp LC(BSPC) &trans &trans &trans &trans &trans &trans
-            &trans &trans &kp LC(W)
+            &kp A &kp S &kp D &kp F &kp G &kp LS(LG(S)) &kp MINUS &kp H &kp J &kp K &kp L &kp SEMI
+            &mt LEFT_SHIFT Z &kp X &kp C &kp V &kp B &kp QMARK &kp LS(LBKT) &kp N &kp M &kp COMMA &kp DOT &mt RIGHT_SHIFT SLASH
+            &kp LCTRL &kp LEFT_WIN &kp LEFT_ALT &lt 4 CLCK &lt 6 LANG2 &lt 2 SPACE &lt 2 INT_MUHENKAN &lt 3 INT_KANA &kp RCTRL
             >;
             sensor-bindings = <&inc_dec_kp DOWN UP>;
         };
@@ -111,10 +53,41 @@
             display-name = "Mouse";
             bindings = <
             &trans &trans &trans &trans &trans &trans &trans &mo 5 &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &mkp MB4 &mkp MB1 &mkp MB3
-            &mkp MB2 &trans &trans &trans &trans &trans &trans &trans &trans &mkp MB5
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &mkp MB1 &mkp MB3 &mkp MB2 &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            >;
+        };
+
+        NUM {
+            display-name = "Number";
+            bindings = <
+            &kp ESC &kp F10 &kp F11 &kp F12 &kp HOME &kp DEL &kp N7 &kp N8 &kp N9 &kp BSPC
+            &kp TAB &kp F6 &kp F7 &kp F8 &kp F9 &trans &trans &kp INT_YEN &kp N4 &kp N5 &kp N6 &kp ENTER
+            &mt LEFT_SHIFT F1 &kp F2 &kp F3 &kp F4 &kp F5 &trans &trans &kp N0 &kp N1 &kp N2 &kp N3 &mt RIGHT_SHIFT LS(ENTER)
+            &kp PG_UP &kp F5 &kp LS(LG(S)) &trans &kp PG_DN &trans &trans &kp END &trans
+            >;
+            sensor-bindings = <&inc_dec_kp LC(LEFT) LC(RIGHT)>;
+        };
+
+        SYM {
+            display-name = "Mark";
+            bindings = <
+            &kp LS(N1) &kp LS(N2) &kp LS(N3) &kp LS(N4) &kp LS(N5) &kp LS(N6) &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp BSPC
+            &kp RBKT &kp LS(RBKT) &kp NUHS &kp LS(INT_YEN) &kp LBKT &trans &trans &kp LS(LBKT) &kp SQT &kp LS(SQT) &kp LS(INT_YEN) &kp ENTER
+            &kp EQUAL &kp LS(EQUAL) &kp MINUS &kp LS(SEMI) &kp LS(SLASH) &trans &trans &kp LS(COMMA) &kp LS(DOT) &kp LS(INT_RO) &kp INT_RO &kp SLASH
+            &kp CLCK &trans &kp PSCRN &trans &trans &trans &kp LS(MINUS) &kp INS &kp INT_KANA
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
+        };
+
+        BT {
+            display-name = "Device";
+            bindings = <
+            &none &none &none &none &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
+            &studio_unlock &none &none &none &none &none &none &rmacro 0 &none &none &none &none
+            &sys_reset &none &none &none &none &none &none &none &none &none &none &sys_reset
+            &bootloader &bt BT_CLR_ALL &none &none &none &none &studio_unlock &none &bootloader
             >;
         };
 
@@ -122,22 +95,21 @@
             display-name = "Scroll";
             bindings = <
             &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
 
-        BT {
-            display-name = "Device";
+        ARROW {
+            display-name = "Arrow";
             bindings = <
-            &out OUT_USB &out OUT_BLE &out OUT_TOG &sys_reset &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
-            &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &kp C_PP &kp C_NEXT &kp C_PREV &bt BT_CLR &rmacro 0 &trans &trans
-            &trans &trans &kp PSCRN &kp INS &kp K_APP &kp GRAVE &kp LANG2 &trans &bt BT_CLR_ALL &trans
-            &trans &trans &trans &trans &kp NUMBER_1 &kp NUMBER_2 &kp NUMBER_3 &trans &trans &trans
-            &trans &bootloader &trans
+            &kp ESCAPE &kp LC(LS(TAB)) &kp UP_ARROW &kp LC(TAB) &kp LG(D) &kp LG(TAB) &kp LC(LG(LEFT)) &mkp MB3 &kp LG(UP) &kp LG(DOWN)
+            &kp TAB &kp LEFT &kp LG(TAB) &kp RIGHT &kp LG(V) &trans &trans &kp LA(F4) &mkp MB1 &kp UP_ARROW &mkp MB2 &kp LC(Y)
+            &kp LEFT_SHIFT &kp LG(LS(LEFT_ARROW)) &kp DOWN &kp LG(LS(RIGHT_ARROW)) &kp END &trans &trans &kp LC(A) &kp LEFT_ARROW &kp DOWN_ARROW &kp RIGHT_ARROW &kp LC(BSPC)
+            &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
+            sensor-bindings = <&inc_dec_kp DOWN UP>;
         };
 
     };
